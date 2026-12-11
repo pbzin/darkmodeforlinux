@@ -6,6 +6,7 @@
 
 [![Cinnamon](https://img.shields.io/badge/Cinnamon-6.x-4A86CF?style=for-the-badge&logo=linuxmint&logoColor=white)](https://github.com/linuxmint/cinnamon)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/pbzin/darkmodeforlinux/total?style=for-the-badge&label=downloads)](https://github.com/pbzin/darkmodeforlinux/releases)
 [![Visitas](https://hits.sh/github.com/pbzin/darkmodeforlinux.svg?style=for-the-badge&label=visitas)](https://hits.sh/github.com/pbzin/darkmodeforlinux/)
 
 </div>
