@@ -1,0 +1,27 @@
+{
+    "schedule-enabled": {
+        "type": "switch",
+        "default": true,
+        "description": "Ativar troca automática"
+    },
+    "light-time": {
+        "type": "timechooser",
+        "default": { "h": 7, "m": 0, "s": 0 },
+        "description": "Horário para ativar o tema claro"
+    },
+    "dark-time": {
+        "type": "timechooser",
+        "default": { "h": 19, "m": 0, "s": 0 },
+        "description": "Horário para ativar o tema escuro"
+    },
+    "light-theme": {
+        "type": "entry",
+        "default": "Mint-Y",
+        "description": "Nome do tema claro do Cinnamon/GTK"
+    },
+    "dark-theme": {
+        "type": "entry",
+        "default": "Mint-Y-Dark",
+        "description": "Nome do tema escuro do Cinnamon/GTK"
+    }
+}

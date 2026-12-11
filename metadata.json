@@ -1,0 +1,8 @@
+{
+    "uuid": "pbzin-theme-scheduler@local",
+    "name": "Dark Mode for Linux",
+    "description": "Agende a troca dos temas claro/escuro do Cinnamon e da preferência de cores dos aplicativos.",
+    "icon": "weather-clear-night",
+    "max-instances": 1,
+    "website": "https://github.com/pbzin/darkmodeforlinux"
+}
