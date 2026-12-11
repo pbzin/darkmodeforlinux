@@ -5,14 +5,16 @@
         "description": "Ativar troca automática"
     },
     "light-time": {
-        "type": "timechooser",
-        "default": { "h": 7, "m": 0, "s": 0 },
-        "description": "Horário para ativar o tema claro"
+        "type": "entry",
+        "default": "07:00",
+        "description": "Digite o horário (H:MM ou HH:MM, formato 24 horas)",
+        "tooltip": "Use o formato 24 horas, por exemplo 08:30."
     },
     "dark-time": {
-        "type": "timechooser",
-        "default": { "h": 19, "m": 0, "s": 0 },
-        "description": "Horário para ativar o tema escuro"
+        "type": "entry",
+        "default": "19:00",
+        "description": "Digite o horário (H:MM ou HH:MM, formato 24 horas)",
+        "tooltip": "Use o formato 24 horas, por exemplo 08:30."
     },
     "light-theme": {
         "type": "entry",

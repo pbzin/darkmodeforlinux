@@ -71,3 +71,7 @@ Abra uma [issue](https://github.com/pbzin/darkmodeforlinux/issues) com a versão
 ## Licença
 
 GPL-3.0. Consulte [LICENSE](LICENSE).
+
+## Editar os horários
+
+Clique no campo do horário e digite diretamente, por exemplo `08:30` (formato de 24 horas). Se o valor não for válido, a agenda pausa até o horário ser corrigido.
