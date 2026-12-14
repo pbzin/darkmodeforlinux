@@ -228,10 +228,9 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
         const currentGtkTheme = this.cinnamonSettings.get_string("gtk-theme");
         const currentCinnamonTheme = this.cinnamonThemeSettings.get_string("name");
         const expectedScheme = mode === "dark" ? "prefer-dark" : "prefer-light";
-        const currentScheme = this.gnomeSettings.get_string("color-scheme");
-
         if (force || this.currentMode !== mode || currentGtkTheme !== themeName ||
-            currentCinnamonTheme !== themeName || currentScheme !== expectedScheme) {
+            currentCinnamonTheme !== themeName ||
+            this.gnomeSettings.get_string("color-scheme") !== expectedScheme) {
             this.applyMode(mode);
         }
     }
