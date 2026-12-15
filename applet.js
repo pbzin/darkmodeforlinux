@@ -22,6 +22,10 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
         this.cinnamonSettings = Gio.Settings.new("org.cinnamon.desktop.interface");
         this.cinnamonThemeSettings = Gio.Settings.new("org.cinnamon.theme");
         this.gnomeSettings = Gio.Settings.new("org.gnome.desktop.interface");
+        // Cinnamon's Themes panel uses the XApp portal when available.
+        const portalSchema = Gio.SettingsSchemaSource.get_default().lookup("org.x.apps.portal", true);
+        this.portalSettings = portalSchema && portalSchema.has_key("color-scheme")
+            ? Gio.Settings.new("org.x.apps.portal") : null;
 
         this.menuManager = new PopupMenu.PopupMenuManager(this);
         this.menu = new Applet.AppletPopupMenu(this, orientation);
@@ -219,8 +223,11 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
         this.setStringIfDifferent(this.cinnamonSettings, "gtk-theme", themeName);
         this.setStringIfDifferent(this.cinnamonThemeSettings, "name", themeName);
         this.setStringIfDifferent(this.gnomeSettings, "gtk-theme", themeName);
-        this.setStringIfDifferent(this.gnomeSettings, "color-scheme",
-            mode === "dark" ? "prefer-dark" : "prefer-light");
+        const scheme = mode === "dark" ? "prefer-dark" : "prefer-light";
+        this.setStringIfDifferent(this.gnomeSettings, "color-scheme", scheme);
+        if (this.portalSettings) {
+            this.setStringIfDifferent(this.portalSettings, "color-scheme", scheme);
+        }
 
         this.currentMode = mode;
         const modeLabel = mode === "dark" ? "Escuro" : "Claro";
@@ -252,7 +259,8 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
         const expectedScheme = mode === "dark" ? "prefer-dark" : "prefer-light";
         if (force || this.currentMode !== mode || currentGtkTheme !== themeName ||
             currentCinnamonTheme !== themeName ||
-            this.gnomeSettings.get_string("color-scheme") !== expectedScheme) {
+            this.gnomeSettings.get_string("color-scheme") !== expectedScheme ||
+            (this.portalSettings && this.portalSettings.get_string("color-scheme") !== expectedScheme)) {
             this.applyMode(mode);
         }
     }
