@@ -42,6 +42,28 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
             this.settings.finalize();
             throw error;
         }
+
+        this._sleepSignal = 0;
+        try {
+            this._sleepSignal = Gio.DBus.system.signal_subscribe(
+                "org.freedesktop.login1", "org.freedesktop.login1.Manager",
+                "PrepareForSleep", "/org/freedesktop/login1", null,
+                Gio.DBusSignalFlags.NONE, (_bus, _sender, _path, _iface, _signal, params) => {
+                    const [sleeping] = params.deep_unpack();
+                    if (sleeping || !this.scheduleEnabled) {
+                        return;
+                    }
+                    // The monotonic timeout pauses during suspend on Linux.
+                    global.log(UUID + " retomada em " + new Date().toString());
+                    try {
+                        this.updateSchedule(true);
+                    } finally {
+                        this.scheduleNextTransition();
+                    }
+                });
+        } catch (error) {
+            global.logError("Agendador de tema: falha ao monitorar a retomada: " + error);
+        }
     }
 
     migrateLegacyTimeSetting(key) {
@@ -245,6 +267,10 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
     }
 
     on_applet_removed_from_panel() {
+        if (this._sleepSignal) {
+            Gio.DBus.system.signal_unsubscribe(this._sleepSignal);
+            this._sleepSignal = 0;
+        }
         if (this._timerId) {
             Mainloop.source_remove(this._timerId);
             this._timerId = 0;
